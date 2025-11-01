@@ -1,15 +1,13 @@
-package lotto;
+package lotto.domain;
 
 import lotto.exception.ExceptionMessage;
 import lotto.exception.LottoException;
 
 import java.util.List;
 
-public class Lotto {
-    private static final int NUMBERS_SIZE = 6;
-    private static final int MIN_NUMBER = 1;
-    private static final int MAX_NUMBER = 45;
+import static lotto.domain.LottoConstants.*;
 
+public class Lotto {
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
@@ -24,8 +22,8 @@ public class Lotto {
     }
 
     private void validateSize(List<Integer> numbers) {
-        if (numbers.size() != NUMBERS_SIZE) {
-            throw LottoException.from(ExceptionMessage.INVALID_LOTTO_NUMBERS_SIZE, NUMBERS_SIZE);
+        if (numbers.size() != LOTTO_NUMBERS_SIZE) {
+            throw LottoException.from(ExceptionMessage.INVALID_LOTTO_NUMBERS_SIZE, LOTTO_NUMBERS_SIZE);
         }
     }
 
@@ -38,10 +36,18 @@ public class Lotto {
 
     private void validateNumberRange(List<Integer> numbers) {
         numbers.forEach(number -> {
-            if (number < MIN_NUMBER || number > MAX_NUMBER) {
-                throw LottoException.from(ExceptionMessage.INVALID_LOTTO_NUMBER_RANGE, MIN_NUMBER, MAX_NUMBER);
+            if (number < LOTTO_MIN_NUMBER || number > LOTTO_MAX_NUMBER) {
+                throw LottoException.from(
+                        ExceptionMessage.INVALID_LOTTO_NUMBER_RANGE,
+                        LOTTO_MIN_NUMBER, LOTTO_MAX_NUMBER
+                );
             }
         });
+    }
+
+    @Override
+    public String toString() {
+        return numbers.toString();
     }
 
     // TODO: 추가 기능 구현
