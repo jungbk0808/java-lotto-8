@@ -15,7 +15,7 @@ public class LottoGeneratorTest {
                 () -> {
                     LottoGenerator lottoGenerator = new LottoGenerator();
                     Lotto lotto = lottoGenerator.generate();
-                    assertEquals(lotto.toString(), "[1, 3, 5, 7, 9, 11]");
+                    assertEquals("[1, 3, 5, 7, 9, 11]", lotto.toString());
                 },
                 List.of(1, 3, 5, 7, 9, 11)
         );
