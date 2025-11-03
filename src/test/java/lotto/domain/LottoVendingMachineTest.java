@@ -19,7 +19,7 @@ public class LottoVendingMachineTest {
 
     @Test
     void 로또를_구매_할_수_있다() {
-        String amount = "2000";
+        int amount = 2000;
 
         List<Lotto> lottos = lottoVendingMachine.buy(amount);
 
@@ -27,17 +27,8 @@ public class LottoVendingMachineTest {
     }
 
     @Test
-    void 로또_금액이_숫자가_아니면_예외가_발생한다() {
-        String amount = "1000j";
-
-        assertThatThrownBy(() -> lottoVendingMachine.buy(amount))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage(ExceptionMessage.INVALID_AMOUNT_FORMAT.message());
-    }
-
-    @Test
     void 로또_금액이_양수가_아니면_예외가_발생한다() {
-        String amount = "0";
+        int amount = 0;
 
         assertThatThrownBy(() -> lottoVendingMachine.buy(amount))
                 .isInstanceOf(IllegalArgumentException.class)
@@ -46,7 +37,7 @@ public class LottoVendingMachineTest {
 
     @Test
     void 로또_금액이_1000으로_나누어_떨어지지_않으면_예외가_발생한다() {
-        String amount = "1500";
+        int amount = 1500;
 
         assertThatThrownBy(() -> lottoVendingMachine.buy(amount))
                 .isInstanceOf(IllegalArgumentException.class)
@@ -55,7 +46,7 @@ public class LottoVendingMachineTest {
 
     @Test
     void 로또_구입_수량이_10보다_크면_예외가_발생한다() {
-        String amount = "15000";
+        int amount = 15000;
 
         assertThatThrownBy(() -> lottoVendingMachine.buy(amount))
                 .isInstanceOf(IllegalArgumentException.class)

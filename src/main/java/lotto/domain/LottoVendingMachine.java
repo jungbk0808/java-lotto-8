@@ -17,22 +17,13 @@ public class LottoVendingMachine {
         this.lottoGenerator = lottoGenerator;
     }
 
-    public List<Lotto> buy(String amountInput) {
-        int amount = parseAmount(amountInput);
+    public List<Lotto> buy(int amount) {
         validateAmount(amount);
 
         int quantity = amount / LOTTO_UNIT_PRICE;
         validateQuantity(quantity);
 
         return generateLotto(quantity);
-    }
-
-    private int parseAmount(String amountInput) {
-        try {
-            return Integer.parseInt(amountInput);
-        } catch (NumberFormatException e) {
-            throw LottoException.from(ExceptionMessage.INVALID_AMOUNT_FORMAT);
-        }
     }
 
     private void validateAmount(int amount) {
