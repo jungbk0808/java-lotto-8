@@ -103,7 +103,6 @@ CLI 기반으로 사용자가 당첨 번호를 입력하면 구입한 로또를 
 - 당첨 번호 추첨 시 중복되지 않는 숫자 6개와 보너스 번호 1개를 뽑는다.
 - 당첨은 1등부터 5등까지 있다. 당첨 기준과 금액은 아래와 같다.
 
-
     | **등수** | **당첨 기준** | **당첨 금액** |
     | --- | --- | --- |
     | 1등 | 6개 번호 일치 | 2,000,000,000원 |
@@ -117,3 +116,88 @@ CLI 기반으로 사용자가 당첨 번호를 입력하면 구입한 로또를 
 - 사용자가 구매한 로또 번호와 당첨 번호를 비교하여 당첨 내역 및 수익률을 출력하고 로또 게임을 종료한다.
 - 사용자가 잘못된 값을 입력할 경우 `IllegalArgumentException`을 발생시키고, "[ERROR]"로 시작하는 에러 메시지를 출력 후 그 부분부터 입력을 다시 받는다.
     - `Exception`이 아닌 `IllegalArgumentException`, `IllegalStateException` 등과 같은 명확한 유형을 처리한다.
+
+### 패키지 구조 및 클래스
+```text
+src.main.java.lotto
+⎿ config
+    ⎿ AppConfig.java
+⎿ constants
+    ⎿ LottoConstants.java
+    ⎿ LottoRank.java
+⎿ controller
+    ⎿ LottoController.java
+⎿ domain
+    ⎿ Lotto.java
+    ⎿ LottoGenerator.java
+    ⎿ LottoResultChecker.java
+    ⎿ LottoVendingMachine.java
+⎿ dto
+    ⎿ LottoResult.java
+    ⎿ WinningLotto.java
+⎿ exception
+    ⎿ ExceptionMessage.java
+    ⎿ ExceptionPrinter.java
+    ⎿ LottoException.java
+⎿ util
+    ⎿ Parser.java
+    ⎿ Retryer.java
+⎿ view
+    ⎿ LottoInputView.java
+    ⎿ LottoOutputView.java
+⎿ Application.java
+```
+`config` 패키지는 설정과 관련된 클래스가 모여있다.
+- `AppConfig` 클래스
+  - controller의 생성을 맡음으로써, 의존성을 설정하는 역할을 한다.
+
+`constants` 패키지는 상수 값과 enum을 관리한다.
+- `LottoConstants` 클래스
+  - 로또 관련 상수 값을 관리한다.
+- `LottoRank` enum
+  - 로또 등수를 정의한다.
+
+`controller` 패키지는 controller 클래스가 모여있다.
+- `LottoController` 클래스
+   - 사용자 입력과 출력 및 로또 프로그램의 전체 흐름을 총괄하는 controller이다.
+
+`domain` 패키지는 비즈니스 로직으로써 핵심인 부분이 모여있다.
+- `Lotto` 클래스
+  - 로또 티켓을 나타낸다. 올바른 숫자인지 검증하는 로직을 담고 있다.
+- `LottoGenerator` 클래스
+  - 랜덤 로또 번호를 생성하는 역할을 한다.
+- `LottoResultChecker` 클래스
+  - 당첨 결과(당첨 내역, 수익률)를 계산하는 역할을 한다.
+- `LottoVendingMachine` 클래스
+  - 로또를 판매하는 역할을 한다.
+
+`dto` 패키지는 DTO가 모여있다.
+- `LottoResult` record
+  - 로또 결과 데이터를 담는다. 당첨 내역과 수익률 데이터가 있다.
+- `WinningLotto` 클래스
+  - 당첨 로또 정보를 담는다. 당첨 번호와 보너스 번호 데이터가 있다.
+
+`exception` 패키지는 Exception을 관리하기 위한 클래스가 모여있다.
+- `ExceptionMessage` enum
+  - Exception이 발생할 때의 메시지 상수를 관리하기 위한 enum 클래스이다.
+- `ExceptionPrinter` 클래스
+  - 예외가 발생하였을 때 에러 메시지를 출력하는 역할을 한다.
+- `LottoException` 클래스
+  - `IllegalArgumentException`을 상속받아 로또 프로그램에 관한 예외를 정의한다.
+  - `ExceptionMessage`를 인자로 받는 생성자가 있다.로또 프로그램 전용 예외 정의.
+
+`util` 패키지는 공용 유틸리티 클래스가 모여있다.
+- `Parser` 클래스
+  - 입력받은 문자열을 파싱하는 역할을 한다.
+- `Retryer` 클래스
+  - 함수를 입력으로 받아 해당 함수를 재시도하는 역할을 한다.
+
+`view` 패키지는 사용자가 직접 사용하는 입출력에 관한 클래스가 모여있다.
+- `LottoInputView` 클래스
+  - 사용자 입력에 관한 것을 담당한다.
+- `LottoOutputView` 클래스
+   - 로또 프로그램의 과정이나 결과를 출력하는 것을 담당한다.
+
+`Application` 클래스
+- 해당 프로그램 전체의 시작점인 main 함수를 가지고 있다.
+- `AppConfig`을 통해 controller를 생성하고 실행한다.
