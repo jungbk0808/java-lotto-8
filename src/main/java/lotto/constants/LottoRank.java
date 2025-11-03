@@ -40,8 +40,8 @@ public enum LottoRank {
     @Override
     public String toString() {
         if (bonus) {
-            return matchCount + "개 일치, 보너스 볼 일치 (" + prizeAmount + "원)";
+            return String.format("%d개 일치, 보너스 볼 일치 (%,d원)", matchCount, prizeAmount);
         }
-        return matchCount + "개 일치 (" + prizeAmount + "원)";
+        return String.format("%d개 일치 (%,d원)", matchCount, prizeAmount);
     }
 }
