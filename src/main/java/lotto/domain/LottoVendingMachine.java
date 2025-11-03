@@ -6,8 +6,9 @@ import lotto.exception.LottoException;
 import java.util.ArrayList;
 import java.util.List;
 
+import static lotto.constants.LottoConstants.LOTTO_UNIT_PRICE;
+
 public class LottoVendingMachine {
-    private static final int UNIT_PRICE = 1000;
     private static final int MAX_QUANTITY = 10;
 
     private final LottoGenerator lottoGenerator;
@@ -20,7 +21,7 @@ public class LottoVendingMachine {
         int amount = parseAmount(amountInput);
         validateAmount(amount);
 
-        int quantity = amount / UNIT_PRICE;
+        int quantity = amount / LOTTO_UNIT_PRICE;
         validateQuantity(quantity);
 
         return generateLotto(quantity);
@@ -46,8 +47,8 @@ public class LottoVendingMachine {
     }
 
     private void validateUnit(int amount) {
-        if (amount % UNIT_PRICE != 0) {
-            throw LottoException.from(ExceptionMessage.INVALID_AMOUNT_UNIT, UNIT_PRICE);
+        if (amount % LOTTO_UNIT_PRICE != 0) {
+            throw LottoException.from(ExceptionMessage.INVALID_AMOUNT_UNIT, LOTTO_UNIT_PRICE);
         }
     }
 

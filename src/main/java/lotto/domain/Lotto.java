@@ -3,9 +3,10 @@ package lotto.domain;
 import lotto.exception.ExceptionMessage;
 import lotto.exception.LottoException;
 
+import java.util.HashSet;
 import java.util.List;
 
-import static lotto.domain.LottoConstants.*;
+import static lotto.constants.LottoConstants.*;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -43,6 +44,17 @@ public class Lotto {
                 );
             }
         });
+    }
+
+    public int matchCount(Lotto other) {
+        HashSet<Integer> numberSet = new HashSet<>(this.numbers);
+        numberSet.addAll(other.numbers);
+
+        return LOTTO_NUMBERS_SIZE * 2 - numberSet.size();
+    }
+
+    public boolean contains(int number) {
+        return numbers.contains(number);
     }
 
     @Override
