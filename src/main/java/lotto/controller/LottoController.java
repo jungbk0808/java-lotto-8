@@ -6,6 +6,7 @@ import lotto.domain.LottoVendingMachine;
 import lotto.dto.LottoResult;
 import lotto.dto.WinningLotto;
 import lotto.util.Parser;
+import lotto.util.Retryer;
 import lotto.view.LottoInputView;
 import lotto.view.LottoOutputView;
 
@@ -30,8 +31,8 @@ public class LottoController {
     }
 
     public void run() {
-        List<Lotto> lottos = buyLotto();
-        WinningLotto winningLotto = getWinningLotto();
+        List<Lotto> lottos = Retryer.retryUntilSuccess(this::buyLotto);
+        WinningLotto winningLotto = Retryer.retryUntilSuccess(this::getWinningLotto);
         printResult(lottos, winningLotto);
     }
 
