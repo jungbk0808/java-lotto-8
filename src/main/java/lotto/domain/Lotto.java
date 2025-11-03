@@ -3,6 +3,8 @@ package lotto.domain;
 import lotto.exception.ExceptionMessage;
 import lotto.exception.LottoException;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 
@@ -13,7 +15,7 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.numbers = sortNumbers(numbers);
     }
 
     private void validate(List<Integer> numbers) {
@@ -46,6 +48,12 @@ public class Lotto {
         });
     }
 
+    private List<Integer> sortNumbers(List<Integer> numbers) {
+        List<Integer> copyNumbers = new ArrayList<>(numbers);
+        Collections.sort(copyNumbers);
+        return copyNumbers;
+    }
+
     public int matchCount(Lotto other) {
         HashSet<Integer> numberSet = new HashSet<>(this.numbers);
         numberSet.addAll(other.numbers);
@@ -61,6 +69,4 @@ public class Lotto {
     public String toString() {
         return numbers.toString();
     }
-
-    // TODO: 추가 기능 구현
 }
